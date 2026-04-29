@@ -1,0 +1,22 @@
+# ╔═══════════════════════════════════════════════════════════╗
+# ║              NTooltip  •  License Configuration           ║
+# ╚═══════════════════════════════════════════════════════════╝
+#
+# Your license key from BuiltByBit.
+# Do NOT share this file or your license key with anyone.
+# ─────────────────────────────────────────────────────────────
+
+# Paste your license key here after purchasing from BuiltByBit.
+key: "XXXX-XXXX-XXXX-XXXX"
+
+# License validation server. Do not modify.
+validation-url: "https://license.narvastudio.com/validate"
+
+# [true/false] Allow the plugin to keep running during a grace
+# period when the license server cannot be reached (e.g. no internet).
+# Default: true
+allow-offline-grace: true
+
+# How many hours the grace period lasts.
+# Default: 24
+grace-hours: 24

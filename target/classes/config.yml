@@ -1,0 +1,104 @@
+# ╔═══════════════════════════════════════════════════════════╗
+# ║              NTooltip  •  by Narva Development            ║
+# ║        Minecraft 1.21.2+  |  Tooltip Style Manager        ║
+# ║                                                           ║
+# ║  Discord:        discord.gg/narvastudio                   ║
+# ║  (still being set up)                                     ║
+# ║  Author Discord: sRoXieS                                  ║
+# ║  Version:        1.1.0                                    ║
+# ╚═══════════════════════════════════════════════════════════╝
+#
+# After making changes to this file, run: /ntooltip reload
+# After changing textures or default-style, run: /ntooltip generate
+# ─────────────────────────────────────────────────────────────
+
+# Plugin language for player-facing messages.
+# Available: en (English), tr (Türkçe), de (Deutsch),
+#            fr (Français), es (Español), pt (Português)
+# Console messages are always in English.
+language: "en"
+
+global-tooltip:
+
+  # [true/false] Master switch for the global tooltip system.
+  #
+  # true  = the style defined in default-style is applied to ALL
+  #         vanilla tooltips (chat hover, inventory, recipe book, etc.)
+  #         via minecraft namespace resource pack files.
+  #
+  # false = global tooltip is disabled. Run /ntooltip generate to remove
+  #         the files from the resource pack.
+  #         Item-based overrides (overrides.yml) still work.
+  #
+  # After changing this value, run: /ntooltip generate
+  enabled: true
+
+  # The tooltip style folder to use as the global default.
+  # Must match a folder name inside plugins/NTooltip/textures/overrides/
+  #
+  # Example: if you have a folder called "dark", set this to "dark"
+  # After changing this value, run: /ntooltip generate
+  default-style: ""
+
+  # [true/false] Should existing tooltip_style components on items
+  # be overwritten by NTooltip?
+  # true  = overwrite any existing tooltip_style
+  # false = if an item already has a tooltip_style, leave it untouched
+  #         (explicit overrides in overrides.yml always apply regardless)
+  override-existing: false
+
+settings:
+
+  # [true/false] Enable verbose debug logging.
+  # Disable in production.
+  debug: false
+
+  # Materials that will never receive a tooltip_style.
+  excluded-materials:
+    - AIR
+    - CAVE_AIR
+    - VOID_AIR
+
+# ── Standalone Mode ───────────────────────────────────────────────────────────
+# This section is only active when no custom item plugin is detected.
+# (ItemsAdder, Oraxen, Nexo)
+#
+# In Standalone mode, /ntooltip generate builds a self-contained ZIP file that
+# you upload to a public host and set as resource-pack in server.properties.
+#
+# How it works:
+#   Global tooltip  → assets/minecraft/textures/gui/sprites/tooltip/background.png + frame.png
+#   Override styles → assets/minecraft/textures/gui/sprites/{name}/background.png + frame.png
+#                     tooltip_style = minecraft:{name}  (e.g. minecraft:gold)
+#
+# Workflow:
+#   1. Drop your PNG files into textures/global/ (background + frame)
+#   2. Optionally drop override styles into textures/overrides/{name}/
+#   3. Run: /ntooltip generate
+#   4. Upload the ZIP from plugins/NTooltip/output/ to a public host
+#   5. Set resource-pack in server.properties and restart
+standalone:
+
+  # Pack format for the generated resource pack.
+  # 46 = Minecraft 1.21.x
+  # Do not change unless you know what you are doing.
+  pack-format: 46
+
+  # Description shown in the resource pack selection screen.
+  pack-description: "NTooltip Resource Pack — by Narva Development"
+
+  # Output file name. File will be saved to plugins/NTooltip/output/
+  output-filename: "NTooltip-ResourcePack.zip"
+
+# ── Update Checker ────────────────────────────────────────────────────────────
+# Checks GitHub Releases for new versions of NTooltip on every server start.
+# Result is logged to console and shown to online admins on join.
+# Admins can also check manually with: /ntooltip version
+update-checker:
+
+  # [true/false] Enable the update checker.
+  enabled: true
+
+  # GitHub repository to check for releases (owner/repo).
+  # Do not change this unless you are running a custom fork.
+  github-repo: "NarvaDevelopment/NTooltip"

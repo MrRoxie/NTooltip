@@ -1,0 +1,57 @@
+# ╔═══════════════════════════════════════════════════════════╗
+# ║              NTooltip  •  Override Configuration          ║
+# ╚═══════════════════════════════════════════════════════════╝
+#
+# Assign specific tooltip styles to specific items.
+# These override the global default for matching items.
+#
+# PRIORITY ORDER (highest to lowest):
+#   1. custom_items  — by ItemsAdder item ID (via PDC)
+#   2. material      — by individual Minecraft material
+#   3. categories    — by material group
+#   4. global        — config.yml default-style (all other items)
+#
+# All tooltip IDs used here must match entries in tooltips.yml.
+# tooltips.yml is auto-managed by /ntooltip generate.
+#
+# Note: Oraxen and Nexo support is coming in a future release.
+# ─────────────────────────────────────────────────────────────
+
+overrides:
+
+  # ── Custom Item Overrides ──────────────────────────────────
+  # Requires ItemsAdder to be installed.
+  # Uses ItemsAdder's PDC item ID (PersistentDataContainer).
+  #
+  # ItemsAdder format: namespace:item_id: "your-tooltip"
+  custom_items:
+    itemsadder:
+      # myserver:magic_sword: "gold"
+
+  # ── Individual Material Overrides ─────────────────────────
+  # Exact Minecraft material names (uppercase).
+  # Format: MATERIAL_NAME: "tooltip_id"
+  material:
+    # DIAMOND_SWORD: "gold"
+    # ELYTRA: "epic"
+
+  # ── Category Overrides ─────────────────────────────────────
+  # Apply one style to a group of materials at once.
+  #
+  # Format:
+  #   category_name:
+  #     tooltip-id: "tooltip_id"
+  #     materials:
+  #       - MATERIAL_NAME
+  categories:
+    # food:
+    #   tooltip-id: "your_style"
+    #   materials:
+    #     - APPLE
+    #     - BREAD
+    #
+    # diamond_gear:
+    #   tooltip-id: "your_style"
+    #   materials:
+    #     - DIAMOND_SWORD
+    #     - DIAMOND_CHESTPLATE

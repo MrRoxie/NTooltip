@@ -1,0 +1,137 @@
+prefix: "&8[&bNTooltip&8] &r"
+
+reload-success: "&aConfiguration rechargée. &7({ms}ms)"
+reload-stats: "&7Infobulles: &f{tooltips} &7| Matériaux: &f{materials} &7| Catégories: &f{categories}"
+
+no-permission: "&cPermission insuffisante."
+not-player: "&cJoueurs uniquement."
+no-item-held: "&cVous devez tenir un objet."
+unknown-subcommand: "&cSous-commande inconnue: &f{cmd}"
+
+info-header: "&b&l--- Info Infobulle ---"
+info-item: "&7Objet: &f{material}"
+info-decision: "&7Décision: &f{decision}"
+info-current-style: "&7Style actuel: &f{style}"
+info-no-style: "&7Style actuel: &8(aucun)"
+
+apply-success: "&a{count} objet(s) mis à jour."
+apply-none: "&7Aucun objet ne nécessitait une mise à jour."
+
+clear-success: "&a{count} style(s) d'infobulle supprimé(s)."
+clearall-success: "&aStyles supprimés de &f{count} &aobjet(s) pour &f{players} &ajoueur(s)."
+
+generate-start: "&eGénération des fichiers du pack..."
+generate-no-textures: "&cAucun dossier de style valide trouvé dans textures/overrides/"
+generate-no-default: "&cdefault-style n'est pas configuré. Définissez-le dans config.yml."
+generate-missing-bg: "&c[IGNORÉ] &f{style}&c: PNG d'arrière-plan manquant."
+generate-missing-frame: "&c[IGNORÉ] &f{style}&c: PNG de cadre manquant."
+generate-style-ok: "&7  &a✔ &f{style} &8({type})"
+generate-success: "&a{count} &astyle(s) généré(s). Reconstruction du pack en cours..."
+generate-rebuild: "&7Exécution: &f{command}"
+generate-disabled-global: "&eInfobulle globale désactivée &8— &7suppression des fichiers namespace minecraft..."
+
+pack-global-multi-bg: "&cPlusieurs fichiers d'arrière-plan dans global/ (1 seul autorisé). Trouvés: &f{files}&c. Annulé."
+pack-global-multi-frame: "&cPlusieurs fichiers de cadre dans global/ (1 seul autorisé). Trouvés: &f{files}&c. Annulé."
+pack-global-no-bg: "&cAucun fichier d'arrière-plan trouvé dans global/. Annulé."
+pack-global-no-frame: "&cAucun fichier de cadre trouvé dans global/. Annulé."
+pack-overrides-bare-1: "&cLes fichiers ne peuvent pas être placés directement dans overrides/."
+pack-overrides-bare-2: "&7Créez un sous-dossier par style d'infobulle. Exemple: overrides/gold/"
+pack-overrides-bare-3: "&7Placez ensuite background.png et frame.png dans ce dossier."
+pack-generate-cancelled: "&cGénération annulée."
+pack-no-files: "&7Aucun fichier de texture trouvé. Rien à générer."
+pack-already-uptodate: "&7Le style &f{style} &7est déjà installé. Aucun nouveau fichier détecté — rien à faire."
+pack-invalid-style: "&eIgnoré &f{name}&e: nom invalide (utilisez des minuscules, chiffres, _ ou -)."
+pack-missing-bg: "&eIgnoré &f{name}&e: aucun PNG d'arrière-plan trouvé."
+pack-missing-frame: "&eIgnoré &f{name}&e: aucun PNG de cadre trouvé."
+pack-override-multi-bg: "&eIgnoré &f{name}&e: plusieurs fichiers d'arrière-plan trouvés ({files}). Conservez-en exactement un."
+pack-override-multi-frame: "&eIgnoré &f{name}&e: plusieurs fichiers de cadre trouvés ({files}). Conservez-en exactement un."
+pack-style-not-found: "&cStyle '&f{name}&c' introuvable."
+pack-valid-styles: "&7Styles disponibles: &f{styles}"
+pack-install-error: "&cÉchec de l'installation du style global: &f{error}"
+
+report-title: "Rapport de Génération"
+report-global-style: "Style global"
+report-override-styles: "Styles de substitution"
+report-migrated: "Migré vers substitution"
+report-config-updates: "Mises à jour de config"
+report-warnings: "Avertissements"
+report-errors: "Erreurs"
+report-pack-rebuild: "Reconstruction du pack"
+report-sync: "Synchronisation"
+report-complete: "Terminé"
+
+debug-on: "&aMode débogage activé."
+debug-off: "&7Mode débogage désactivé."
+
+# PackGenerator — Patches config ItemsAdder
+ia-patch-success: "&7  &a✔ &f{item} &8→ &ftooltip_style &8= &b{style} &8({file})"
+ia-patch-already-set: "&7  &8⬡ &f{item} &8— tooltip_style déjà correct, ignoré."
+ia-patch-item-missing: "&e  ⚠ &f{item}&e: introuvable dans les fichiers de config du namespace '{namespace}'."
+ia-patch-ns-missing: "&e  ⚠ Namespace '&f{namespace}&e' : dossier configs introuvable. Ignoré."
+ia-patch-no-style: "&e  ⚠ Tooltip '&f{tooltip}&e' absent de tooltips.yml. Lancez d'abord generate avec les textures."
+ia-patch-invalid-id: "&e  ⚠ Format d'ID invalide '&f{item}&e' : namespace:item_id attendu."
+ia-patch-save-error: "&c  ✗ Échec de la sauvegarde de &f{file}&c : {error}"
+ia-patch-file-comment: "Ajouté par NTooltip — ne pas modifier cette ligne"
+ia-patch-rebuild: "&7Configs IA mises à jour — déclenchement de &f/iazip&7..."
+
+version-header: "&b&l=== NTooltip v{version} ==="
+version-plugin: "&7Plugin actif: &f{plugin}"
+version-tooltips: "&7Infobulles chargées: &f{count}"
+version-materials: "&7Substitutions de matériaux: &f{count}"
+version-categories: "&7Substitutions de catégories: &f{count}"
+version-custom: "&7Substitutions d'objets personnalisés: &f{count}"
+version-players: "&7Joueurs en ligne: &f{count}"
+version-debug: "&7Débogage: &f{status}"
+
+help-header: "&b&l=== Aide NTooltip ==="
+help-reload: "  &b/ntooltip reload &8— &7Recharger la config et réappliquer les infobulles"
+help-info: "  &b/ntooltip info &8— &7Afficher la décision d'infobulle pour l'objet tenu"
+help-apply: "  &b/ntooltip apply &8— &7Appliquer les infobulles à votre inventaire"
+help-clear: "  &b/ntooltip clear &8— &7Supprimer les styles d'infobulle de votre inventaire"
+help-clearall: "  &b/ntooltip clearall &8— &7Supprimer les styles de tous les joueurs"
+help-generate: "  &b/ntooltip generate &8— &7Construire les fichiers du pack de ressources"
+help-list: "  &b/ntooltip list &8[tooltips|materials|categories|custom] &8— &7Lister toutes les substitutions chargées"
+help-version: "  &b/ntooltip version &8— &7Afficher la version et les statistiques"
+help-debug: "  &b/ntooltip debug &8— &7Activer/désactiver la journalisation de débogage"
+help-help: "  &b/ntooltip help &8— &7Afficher cette liste"
+list-header: "Liste NTooltip"
+list-tooltips-header: "&eInfobulles &8(&f{count}&8)"
+list-tooltip-entry: "&7  &a✔ &f{id} &8→ &f{key}"
+list-materials-header: "&eSubstitutions de matériaux &8(&f{count}&8)"
+list-material-entry: "&7  &a✔ &f{material} &8→ &f{tooltip}"
+list-categories-header: "&eSubstitutions de catégories &8(&f{count}&8)"
+list-category-entry: "&7  &a✔ &f{name} &8→ &f{tooltip} &8[&7{count} matériaux&8]"
+list-custom-header: "&eSubstitutions d'objets personnalisés &8(&f{count}&8)"
+list-custom-entry: "&7  &a✔ &f{item} &8→ &f{tooltip}"
+list-none: "&8  (aucun)"
+list-unknown-filter: "&cFiltre inconnu: &f{filter}&c. Utilisez: tooltips, materials, categories, custom"
+
+
+# ── Mode Standalone ──────────────────────────────────────────────────────────
+# Actif lorsqu'aucun plugin d'objets personnalisés (ItemsAdder, Oraxen, Nexo)
+# n'est détecté. NTooltip génère un pack de ressources ZIP autonome.
+#
+# Résolution des sprites d'override en mode Standalone (Minecraft 1.21.2+):
+#   tooltip_style = minecraft:{name}
+#   Sprite arrière-plan: minecraft:{name}/background
+#   Sprite cadre:        minecraft:{name}/frame
+#   Fichiers ZIP: assets/minecraft/textures/gui/sprites/{name}/background.png
+#                 assets/minecraft/textures/gui/sprites/{name}/frame.png
+#   tooltips.yml: {name}: "minecraft:{name}"
+standalone-mode-detected: "&7Mode: &fStandalone &8(aucun plugin d'objets détecté)"
+standalone-generate-start: "&eGénération du pack de ressources standalone..."
+standalone-generate-success: "&aPack standalone généré avec succès !"
+standalone-generate-file: "&7Fichier: &fplugins/NTooltip/output/{filename}"
+standalone-generate-hint1: "&7Étape suivante: Uploadez le ZIP sur un hébergeur public."
+standalone-generate-hint2: "&7Puis ajoutez-le comme resource-pack dans server.properties."
+standalone-no-global: "&cAucun fichier trouvé dans plugins/NTooltip/textures/global/"
+standalone-no-global-hint: "&7Placez d'abord vos fichiers PNG de tooltip là-dedans."
+
+# ── Vérification de mise à jour ──────────────────────────────────────────────
+update-available: "&e[NTooltip] &7Nouvelle version disponible: &av{latest} &8(vous avez &fv{current}&8)"
+update-available-url: "&e[NTooltip] &7Téléchargement: &b{url}"
+update-up-to-date: "&7NTooltip est à jour &8(&fv{version}&8)"
+update-disabled: "&7La vérification des mises à jour est désactivée."
+update-pending: "&7Vérification des mises à jour en cours..."
+
+feedback-note: "&8&o  En développement actif — signalez des bugs ou demandez des fonctionnalités sur discord.gg/narvastudio (Auteur: sRoXieS)"

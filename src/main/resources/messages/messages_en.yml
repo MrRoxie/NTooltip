@@ -1,0 +1,139 @@
+prefix: "&8[&bNTooltip&8] &r"
+
+reload-success: "&aConfiguration reloaded. &7({ms}ms)"
+reload-stats: "&7Tooltips: &f{tooltips} &7| Materials: &f{materials} &7| Categories: &f{categories}"
+
+no-permission: "&cInsufficient permission."
+not-player: "&cPlayers only."
+no-item-held: "&cYou must hold an item."
+unknown-subcommand: "&cUnknown subcommand: &f{cmd}"
+
+info-header: "&b&l--- Tooltip Info ---"
+info-item: "&7Item: &f{material}"
+info-decision: "&7Decision: &f{decision}"
+info-current-style: "&7Current style: &f{style}"
+info-no-style: "&7Current style: &8(none)"
+
+apply-success: "&a{count} item(s) updated."
+apply-none: "&7No items needed updating."
+
+clear-success: "&a{count} tooltip style(s) removed."
+clearall-success: "&aRemoved styles from &f{count} &aitem(s) across &f{players} &aplayer(s)."
+
+generate-start: "&eGenerating pack files..."
+generate-no-textures: "&cNo valid style folders found in textures/overrides/"
+generate-no-default: "&cdefault-style is not configured. Set it in config.yml."
+generate-missing-bg: "&c[SKIP] &f{style}&c: missing background PNG."
+generate-missing-frame: "&c[SKIP] &f{style}&c: missing frame PNG."
+generate-style-ok: "&7  &a✔ &f{style} &8({type})"
+generate-success: "&aGenerated &f{count} &astyle(s). Triggering pack rebuild..."
+generate-rebuild: "&7Running: &f{command}"
+generate-disabled-global: "&eGlobal tooltip disabled &8— &7removing minecraft namespace files..."
+
+# PackGenerator — global/ validation
+pack-global-multi-bg: "&cMultiple background files found in global/ (only 1 allowed). Found: &f{files}&c. Aborted."
+pack-global-multi-frame: "&cMultiple frame files found in global/ (only 1 allowed). Found: &f{files}&c. Aborted."
+pack-global-no-bg: "&cNo background file found in global/. Aborted."
+pack-global-no-frame: "&cNo frame file found in global/. Aborted."
+pack-overrides-bare-1: "&cFiles cannot be placed directly inside overrides/."
+pack-overrides-bare-2: "&7Create a subfolder for each tooltip style. Example: overrides/gold/"
+pack-overrides-bare-3: "&7Place your background.png and frame.png inside that subfolder."
+pack-generate-cancelled: "&cGenerate cancelled."
+pack-no-files: "&7No texture files found. Nothing to generate."
+pack-already-uptodate: "&7Style &f{style} &7is already installed. No new files detected — nothing to do."
+pack-invalid-style: "&eSkipped &f{name}&e: invalid name (only lowercase letters, digits, _ or - allowed)."
+pack-missing-bg: "&eSkipped &f{name}&e: no background PNG found."
+pack-missing-frame: "&eSkipped &f{name}&e: no frame PNG found."
+pack-override-multi-bg: "&eSkipped &f{name}&e: multiple background files found ({files}). Keep exactly one."
+pack-override-multi-frame: "&eSkipped &f{name}&e: multiple frame files found ({files}). Keep exactly one."
+pack-style-not-found: "&cStyle '&f{name}&c' not found."
+pack-valid-styles: "&7Available styles: &f{styles}"
+pack-install-error: "&cFailed to install global style: &f{error}"
+
+# PackGenerator — generate report
+report-title: "Generate Report"
+report-global-style: "Global style"
+report-override-styles: "Override styles"
+report-migrated: "Migrated to override"
+report-config-updates: "Config updates"
+report-warnings: "Warnings"
+report-errors: "Errors"
+report-pack-rebuild: "Pack rebuild"
+report-sync: "Sync"
+report-complete: "Done"
+
+debug-on: "&aDebug mode enabled."
+debug-off: "&7Debug mode disabled."
+
+# PackGenerator — ItemsAdder config patching
+ia-patch-success: "&7  &a✔ &f{item} &8→ &ftooltip_style &8= &b{style} &8({file})"
+ia-patch-already-set: "&7  &8⬡ &f{item} &8— tooltip_style already correct, skipped."
+ia-patch-item-missing: "&e  ⚠ &f{item}&e: not found in any config file under namespace '{namespace}'."
+ia-patch-ns-missing: "&e  ⚠ Namespace '&f{namespace}&e': configs folder not found. Skipping."
+ia-patch-no-style: "&e  ⚠ Tooltip '&f{tooltip}&e' not in tooltips.yml yet. Run generate with textures first."
+ia-patch-invalid-id: "&e  ⚠ Invalid item ID format '&f{item}&e': expected namespace:item_id."
+ia-patch-save-error: "&c  ✗ Failed to save &f{file}&c: {error}"
+ia-patch-file-comment: "Added by NTooltip — do not edit this line"
+ia-patch-rebuild: "&7IA configs updated — triggering &f/iazip&7..."
+
+version-header: "&b&l=== NTooltip v{version} ==="
+version-plugin: "&7Active plugin: &f{plugin}"
+version-tooltips: "&7Loaded tooltips: &f{count}"
+version-materials: "&7Material overrides: &f{count}"
+version-categories: "&7Category overrides: &f{count}"
+version-custom: "&7Custom item overrides: &f{count}"
+version-players: "&7Online players: &f{count}"
+version-debug: "&7Debug: &f{status}"
+
+help-header: "&b&l=== NTooltip Help ==="
+help-reload: "  &b/ntooltip reload &8— &7Reload config and re-apply tooltips"
+help-info: "  &b/ntooltip info &8— &7Show tooltip decision for held item"
+help-apply: "  &b/ntooltip apply &8— &7Apply tooltips to your inventory"
+help-clear: "  &b/ntooltip clear &8— &7Remove tooltip styles from your inventory"
+help-clearall: "  &b/ntooltip clearall &8— &7Remove styles from all players"
+help-generate: "  &b/ntooltip generate &8— &7Build resource pack files"
+help-list: "  &b/ntooltip list &8[tooltips|materials|categories|custom] &8— &7List all loaded overrides"
+help-version: "  &b/ntooltip version &8— &7Show version and statistics"
+help-debug: "  &b/ntooltip debug &8— &7Toggle debug logging"
+help-help: "  &b/ntooltip help &8— &7Show this list"
+list-header: "NTooltip List"
+list-tooltips-header: "&eTooltips &8(&f{count}&8)"
+list-tooltip-entry: "&7  &a✔ &f{id} &8→ &f{key}"
+list-materials-header: "&eMaterial Overrides &8(&f{count}&8)"
+list-material-entry: "&7  &a✔ &f{material} &8→ &f{tooltip}"
+list-categories-header: "&eCategory Overrides &8(&f{count}&8)"
+list-category-entry: "&7  &a✔ &f{name} &8→ &f{tooltip} &8[&7{count} materials&8]"
+list-custom-header: "&eCustom Item Overrides &8(&f{count}&8)"
+list-custom-entry: "&7  &a✔ &f{item} &8→ &f{tooltip}"
+list-none: "&8  (none)"
+list-unknown-filter: "&cUnknown filter: &f{filter}&c. Use: tooltips, materials, categories, custom"
+
+
+# ── Standalone Mode ─────────────────────────────────────────────────────────
+# Active when no custom item plugin (ItemsAdder, Oraxen, Nexo) is detected.
+# NTooltip builds a self-contained ZIP resource pack.
+#
+# Override tooltip sprite resolution (Minecraft 1.21.2+):
+#   tooltip_style = minecraft:{name}
+#   Background sprite: minecraft:{name}/background
+#   Frame sprite:      minecraft:{name}/frame
+#   ZIP files:  assets/minecraft/textures/gui/sprites/{name}/background.png
+#               assets/minecraft/textures/gui/sprites/{name}/frame.png
+#   tooltips.yml entry: {name}: "minecraft:{name}"
+standalone-mode-detected: "&7Mode: &fStandalone &8(no custom item plugin detected)"
+standalone-generate-start: "&eGenerating standalone resource pack..."
+standalone-generate-success: "&aStandalone pack generated successfully!"
+standalone-generate-file: "&7File: &fplugins/NTooltip/output/{filename}"
+standalone-generate-hint1: "&7Next: Upload the ZIP to a public host."
+standalone-generate-hint2: "&7Then add it to server.properties as resource-pack."
+standalone-no-global: "&cNo files found in plugins/NTooltip/textures/global/"
+standalone-no-global-hint: "&7Place your tooltip PNG files there first."
+
+# ── Update Checker ───────────────────────────────────────────────────────────
+update-available: "&e[NTooltip] &7New version available: &av{latest} &8(you have &fv{current}&8)"
+update-available-url: "&e[NTooltip] &7Download: &b{url}"
+update-up-to-date: "&7NTooltip is up to date &8(&fv{version}&8)"
+update-disabled: "&7Update checker is disabled."
+update-pending: "&7Update check is still in progress..."
+
+feedback-note: "&8&o  NTooltip is in active development. Report bugs or suggest features at discord.gg/narvastudio &8(Author: sRoXieS)"
