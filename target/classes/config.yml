@@ -101,4 +101,4 @@ update-checker:
 
   # GitHub repository to check for releases (owner/repo).
   # Do not change this unless you are running a custom fork.
-  github-repo: "NarvaDevelopment/NTooltip"
+  github-repo: "MrRoxie/NTooltip"
