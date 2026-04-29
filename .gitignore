@@ -1,15 +1,23 @@
-# Claude Code
-CLAUDE.md
-.claude/
+# Source code (not distributed)
+src/
+
+# Build output
+target/
 
 # Maven
-target/
 *.class
 
 # IDE
 .idea/
 *.iml
 .vscode/
+
+# Claude Code
+CLAUDE.md
+.claude/
+
+# Local notes
+GITHUB_KOMUTLARI.txt
 
 # OS
 .DS_Store
